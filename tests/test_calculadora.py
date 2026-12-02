@@ -1,6 +1,13 @@
+
 import unittest
 
-from src.calculadora import somar, subtrair, multiplicar, dividir
+from src.calculadora import (
+    somar,
+    subtrair,
+    multiplicar,
+    dividir,
+    raiz_quadrada
+)
 
 
 class TestCalculadora(unittest.TestCase):
@@ -20,3 +27,13 @@ class TestCalculadora(unittest.TestCase):
     def test_dividir_por_zero(self):
         with self.assertRaises(ValueError):
             dividir(5, 0)
+
+    def test_raiz_quadrada(self):
+        self.assertEqual(raiz_quadrada(9), 3)
+
+    def test_raiz_quadrada_de_zero(self):
+        self.assertEqual(raiz_quadrada(0), 0)
+
+    def test_raiz_quadrada_negativa(self):
+        with self.assertRaises(ValueError):
+            raiz_quadrada(-1)
