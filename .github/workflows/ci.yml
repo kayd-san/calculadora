@@ -85,8 +85,10 @@ jobs:
     name: Deploy Production
     needs: package
     if: >-
-      github.event_name == 'workflow_dispatch' &&
-      startsWith(github.ref, 'refs/tags/v')
+      (github.event_name == 'workflow_dispatch' &&
+      github.ref == 'refs/tags/v1.0.0') ||
+      (github.event_name == 'push' &&
+      github.ref == 'refs/tags/v1.0.1')
     runs-on: ubuntu-latest
     environment: production
     steps:
@@ -95,7 +97,14 @@ jobs:
           name: calculadora-package
           path: dist
 
-      - name: Preparar produÃ§Ã£o
+      - name: Verificar TOKEN_DEPLOY e preparar produção
+        env:
+          TOKEN_DEPLOY: ${{ secrets.TOKEN_DEPLOY }}
         run: |
-          echo "Pacote preparado para produÃ§Ã£o"
+          if [ -z "$TOKEN_DEPLOY" ]; then
+            echo "ERRO: TOKEN_DEPLOY não configurado"
+            exit 1
+          fi
+          echo "TOKEN_DEPLOY configurado com sucesso"
+          echo "Preparando publicação de $GITHUB_REF_NAME"
           ls -lh dist/
