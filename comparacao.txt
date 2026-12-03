@@ -1,0 +1,16 @@
+COMPARACAO: DEPLOY MANUAL E CONTINUO
+
+Deploy manual - v1.0.0:
+Iniciado manualmente pelo GitHub Actions.
+
+Deploy continuo - v1.0.1:
+Iniciado automaticamente ao enviar a tag para o GitHub.
+
+Ambos executam Build, Test e Package antes da producao.
+
+Diferenca:
+O manual depende de uma acao do usuario. O continuo inicia automaticamente com o envio da tag.
+
+O TOKEN_DEPLOY e verificado no deploy de producao.
+
+Observacao: o deploy atual prepara o pacote, mas ainda nao publica em um servidor real.
